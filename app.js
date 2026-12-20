@@ -1,0 +1,13 @@
+const inputA=document.getElementById("a"),inputB=document.getElementById("b"),resultEl=document.getElementById("result"),messageEl=document.getElementById("message"),labelEl=document.getElementById("result-label"),historyEl=document.getElementById("history-list");
+const operations=document.getElementById("operations");let history=[];
+function formatNumber(value){if(!Number.isFinite(value))return String(value);return Number(value.toPrecision(12)).toString();}
+function calculate(op,a,b){switch(op){case "+":return a+b;case "-":return a-b;case "*":return a*b;case "/":if(b===0)throw new Error("Division by zero is not allowed.");return a/b;default:throw new Error("Choose a valid operation.");}}
+function showError(msg){resultEl.textContent="—";labelEl.textContent="ERROR";messageEl.textContent=msg;messageEl.style.color="#ffb4b4";}
+function showResult(op,a,b,value){resultEl.textContent=formatNumber(value);labelEl.textContent="RESULT";messageEl.textContent=`${formatNumber(a)} ${op} ${formatNumber(b)} = ${formatNumber(value)}`;messageEl.style.color="#a5b4c8";}
+function renderHistory(){if(!history.length){historyEl.innerHTML='<p class="empty">Your recent calculations will appear here.</p>';return;}historyEl.innerHTML=history.map(item=>`<div class="history-item"><span>${item.expression}</span><strong>${item.result}</strong></div>`).join("");}
+operations.addEventListener("click",event=>{const button=event.target.closest("button[data-op]");if(!button)return;const rawA=inputA.value.trim(),rawB=inputB.value.trim();if(rawA===""||rawB===""){showError("Please enter both numbers.");return;}const a=Number(rawA),b=Number(rawB);if(!Number.isFinite(a)||!Number.isFinite(b)){showError("Please enter valid finite numbers.");return;}const op=button.dataset.op;try{const value=calculate(op,a,b);showResult(op,a,b,value);const entry={expression:`${formatNumber(a)} ${op} ${formatNumber(b)}`,result:formatNumber(value)};history.unshift(entry);history=history.slice(0,8);renderHistory();}catch(error){showError(error.message);}});
+document.getElementById("reset").addEventListener("click",()=>{inputA.value="";inputB.value="";resultEl.textContent="—";labelEl.textContent="RESULT";messageEl.textContent="Choose an operation to calculate.";messageEl.style.color="#a5b4c8";inputA.focus();});
+document.getElementById("clear-history").addEventListener("click",()=>{history=[];renderHistory();});
+document.getElementById("calc-form").addEventListener("submit",event=>event.preventDefault());
+[inputA,inputB].forEach(input=>input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();operations.querySelector('[data-op="+"]').click();}}));
+renderHistory();

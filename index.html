@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>CalcLab | Four-operation calculator</title>
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><div class="brand"><div class="brand-icon">∑</div><div><strong>CalcLab</strong><small>Simple math. Clear results.</small></div></div><span class="badge">EdBytes · Milestone 5</span></header>
+  <main class="layout">
+    <section class="intro"><p class="eyebrow">FOUR-OPERATION CALCULATOR</p><h1>Make your math<br><span>work simpler.</span></h1><p>Enter two numbers, choose an operation, and get a clear result. Your calculation history stays in this browser.</p>
+      <div class="feature-row"><span>＋ Add</span><span>− Subtract</span><span>× Multiply</span><span>÷ Divide</span></div>
+    </section>
+    <section class="calculator card" aria-labelledby="calc-title">
+      <div class="card-head"><div><p class="eyebrow">CALCULATOR</p><h2 id="calc-title">New calculation</h2></div><button class="ghost" id="reset" type="button">Reset</button></div>
+      <form id="calc-form" novalidate>
+        <label for="a">First number</label><input id="a" type="number" step="any" inputmode="decimal" placeholder="e.g. 24" autocomplete="off">
+        <label for="b">Second number</label><input id="b" type="number" step="any" inputmode="decimal" placeholder="e.g. 6" autocomplete="off">
+        <div class="operations" id="operations" role="group" aria-label="Choose calculation">
+          <button type="button" data-op="+" aria-label="Add">＋<small>Add</small></button><button type="button" data-op="-" aria-label="Subtract">−<small>Subtract</small></button><button type="button" data-op="*" aria-label="Multiply">×<small>Multiply</small></button><button type="button" data-op="/" aria-label="Divide">÷<small>Divide</small></button>
+        </div>
+      </form>
+      <div class="result-box" aria-live="polite" role="status"><span class="result-label" id="result-label">RESULT</span><strong id="result">—</strong><p id="message">Choose an operation to calculate.</p></div>
+    </section>
+    <section class="history card"><div class="card-head"><div><p class="eyebrow">LOCAL SESSION</p><h2>Calculation history</h2></div><button id="clear-history" class="ghost" type="button">Clear history</button></div><div id="history-list"><p class="empty">Your recent calculations will appear here.</p></div></section>
+    <section class="tips"><h2>Quick tips</h2><ul><li>Use decimal or negative numbers if needed.</li><li>Division by zero is not allowed.</li><li>Press Enter in either input to use addition.</li></ul></section>
+  </main>
+  <footer>Built with HTML, CSS and JavaScript · Calculations are performed in your browser.</footer>
+</div>
+</body></html>
